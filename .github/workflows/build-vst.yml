@@ -16,11 +16,6 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Install Build Dependencies (Ninja & CMake)
-        shell: pwsh
-        run: |
-          choco install ninja --no-progress -y
-
       - name: Fetch JUCE 8.0.4
         shell: pwsh
         run: |
@@ -29,7 +24,7 @@ jobs:
       - name: Configure CMake (VST3 + Standalone)
         shell: pwsh
         run: |
-          cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+          cmake -B build -G "Visual Studio 17 2022" -A x64
 
       - name: Build Targets
         shell: pwsh
